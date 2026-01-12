@@ -1,4 +1,4 @@
-//#include <string.h>
+#include <string.h>
 #include <stdint.h>
 #include "main.h"
 #include "rk3588.h"
@@ -73,6 +73,7 @@ uint64_t plat_process_firmware_call(uint64_t p1, uint64_t p2, uint64_t p3, uint6
 
 int c_entry(void) {
 	char ttbl_buffer[0x2000];
+	memset(ttbl_buffer, 0x00, sizeof(ttbl_buffer));
 	plat_setup_mmu(ttbl_buffer);
 
 	// GPIO0_C4_1V8_D lcd pwr on

@@ -85,6 +85,11 @@ setup_tt_el3:
 enable_mmu_el3:
 	str x0, [sp, #-0x10]!
 
+	// Complete translation-table writes and translation state updates
+	// before enabling the MMU and continuing execution.
+	dsb sy
+	isb
+
 	// Enable caches and the MMU.
 	mrs x0, SCTLR_EL3
 	orr x0, x0, #(1 << 2) // The C bit (data cache).

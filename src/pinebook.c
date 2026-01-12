@@ -1,3 +1,4 @@
+#include <string.h>
 #include <stdint.h>
 #include <rk3399.h>
 #include "main.h"
@@ -86,6 +87,7 @@ int c_entry(void) {
 	asm_set_cnt_freq(24000000); // 24mhz
 
 	char ttbl_buffer[0x2000];
+	memset(ttbl_buffer, 0x00, sizeof(ttbl_buffer));
 	plat_setup_mmu(ttbl_buffer);
 
 	enable_uart();
